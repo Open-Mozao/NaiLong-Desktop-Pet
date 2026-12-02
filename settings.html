@@ -1,0 +1,452 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="/src/settings.css" />
+    <title>奶龙桌宠 · 设置</title>
+    <script type="module" src="/src/settings.ts"></script>
+  </head>
+
+  <body>
+    <div class="app-shell">
+      <header class="app-header">
+        <div class="brand">
+          <img class="logo" src="./pets/nailong/frames/idle-00.png" alt="奶龙" draggable="false" />
+          <div class="brand-text">
+            <h1>奶龙桌宠 · 设置</h1>
+            <p class="sub">按功能分组，改动即时生效</p>
+          </div>
+        </div>
+        <span class="live-note">修改后立即生效</span>
+      </header>
+
+      <main class="settings-scroll" id="settings-scroll">
+        <!-- 1. 外观 -->
+        <section class="settings-group" data-group="appearance">
+          <button class="group-header" type="button" aria-expanded="true" aria-controls="group-appearance">
+            <span class="group-title">外观</span>
+            <span class="chevron" aria-hidden="true">⌄</span>
+          </button>
+          <div class="group-body" id="group-appearance">
+            <div class="setting-row" data-setting="scale">
+              <div class="row-text">
+                <span class="label">桌宠大小</span>
+                <span class="hint">奶龙在屏幕上有多大</span>
+              </div>
+              <div class="segmented five-tier" id="scale-tiers" role="group" aria-label="桌宠大小">
+                <button type="button" data-value="80">80%</button>
+                <button type="button" data-value="100">100%</button>
+                <button type="button" data-value="120">120%</button>
+                <button type="button" data-value="150">150%</button>
+                <button type="button" data-value="200">200%</button>
+              </div>
+            </div>
+            <div class="setting-row" data-setting="deScale">
+              <div class="row-text">
+                <span class="label">奶德字号缩放</span>
+                <span class="hint">点击时冒出的 +1、+2 有多大</span>
+              </div>
+              <div class="segmented five-tier" id="de-scale-tiers" role="group" aria-label="奶德字号缩放">
+                <button type="button" data-value="0.8">80%</button>
+                <button type="button" data-value="0.9">90%</button>
+                <button type="button" data-value="1">100%</button>
+                <button type="button" data-value="1.25">125%</button>
+                <button type="button" data-value="1.5">150%</button>
+              </div>
+            </div>
+            <div class="setting-row" data-setting="dialogTextPct">
+              <div class="row-text">
+                <span class="label">对话文字大小</span>
+                <span class="hint">奶龙说话时文字有多大</span>
+              </div>
+              <div class="segmented five-tier" id="dialog-text-tiers" role="group" aria-label="对话文字大小">
+                <button type="button" data-value="80">80%</button>
+                <button type="button" data-value="100">100%</button>
+                <button type="button" data-value="120">120%</button>
+                <button type="button" data-value="140">140%</button>
+                <button type="button" data-value="160">160%</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. 空闲行为 -->
+        <section class="settings-group" data-group="idle">
+          <button class="group-header" type="button" aria-expanded="true" aria-controls="group-idle">
+            <span class="group-title">空闲行为</span>
+            <span class="chevron" aria-hidden="true">⌄</span>
+          </button>
+          <div class="group-body" id="group-idle">
+            <div class="setting-row" data-setting="idleTimeoutSec">
+              <div class="row-text">
+                <span class="label">空闲触发时间</span>
+                <span class="hint">多久没理它，它就自己找事做</span>
+              </div>
+              <div class="segmented wrap" id="idle-timeout-tiers" role="group" aria-label="空闲触发时间">
+                <button type="button" data-value="30">30 秒</button>
+                <button type="button" data-value="60">1 分钟</button>
+                <button type="button" data-value="180">3 分钟</button>
+                <button type="button" data-value="300">5 分钟</button>
+                <button type="button" data-value="600">10 分钟</button>
+              </div>
+            </div>
+            <div class="setting-row" data-setting="idleAction">
+              <div class="row-text">
+                <span class="label">空闲行为</span>
+                <span class="hint">闲着时会做什么</span>
+              </div>
+              <div class="segmented" id="idle-action" role="group" aria-label="空闲行为">
+                <button type="button" data-value="random">随机</button>
+                <button type="button" data-value="sleep">仅睡觉</button>
+                <button type="button" data-value="walk">仅走路</button>
+                <button type="button" data-value="drag">仅拖动鼠标</button>
+              </div>
+            </div>
+            <div class="setting-row" data-setting="idleWalkPct">
+              <div class="row-text">
+                <span class="label">随机概率 · 走路</span>
+                <span class="hint">三种行为出现的比例，自动折算成 100%</span>
+              </div>
+              <div class="row-control">
+                <div class="slider-control">
+                  <input type="range" id="idle-walk-pct" min="0" max="100" step="5" value="50" />
+                  <div class="number-box">
+                    <input type="number" id="idle-walk-pct-number" min="0" max="100" step="5" value="50" inputmode="numeric" />
+                    <span class="unit">%</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="setting-row" data-setting="idleSleepPct">
+              <div class="row-text">
+                <span class="label">随机概率 · 睡觉</span>
+                <span class="hint">和走路、偷鼠标一起按比例算</span>
+              </div>
+              <div class="row-control">
+                <div class="slider-control">
+                  <input type="range" id="idle-sleep-pct" min="0" max="100" step="5" value="15" />
+                  <div class="number-box">
+                    <input type="number" id="idle-sleep-pct-number" min="0" max="100" step="5" value="15" inputmode="numeric" />
+                    <span class="unit">%</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="setting-row" data-setting="idleGrabPct">
+              <div class="row-text">
+                <span class="label">随机概率 · 偷鼠标</span>
+                <span class="hint">关掉“空闲形态抢鼠标”就不偷</span>
+              </div>
+              <div class="row-control">
+                <div class="slider-control">
+                  <input type="range" id="idle-grab-pct" min="0" max="100" step="5" value="35" />
+                  <div class="number-box">
+                    <input type="number" id="idle-grab-pct-number" min="0" max="100" step="5" value="35" inputmode="numeric" />
+                    <span class="unit">%</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <p id="idle-prob-warning" class="inline-warning" hidden>至少一项需大于 0%</p>
+            <div class="setting-row" data-setting="walkRangeMode">
+              <div class="row-text">
+                <span class="label">散步移动范围</span>
+                <span class="hint">散步时能走多远</span>
+              </div>
+              <div class="segmented" id="walk-range-mode" role="group" aria-label="散步移动范围">
+                <button type="button" data-value="third">⅓屏</button>
+                <button type="button" data-value="half">半屏</button>
+                <button type="button" data-value="full">全屏</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. 对话 -->
+        <section class="settings-group" data-group="dialog">
+          <button class="group-header" type="button" aria-expanded="true" aria-controls="group-dialog">
+            <span class="group-title">对话</span>
+            <span class="chevron" aria-hidden="true">⌄</span>
+          </button>
+          <div class="group-body" id="group-dialog">
+            <div class="setting-row" data-setting="dialogGap">
+              <div class="row-text">
+                <span class="label">对话间隔时间</span>
+                <span class="hint">多久主动找你聊一次</span>
+              </div>
+              <div class="segmented" id="dialog-gap-tiers" role="group" aria-label="对话间隔时间">
+                <button type="button" data-value="15">约 15 秒</button>
+                <button type="button" data-value="30">约 30 秒</button>
+                <button type="button" data-value="60">约 1 分钟</button>
+              </div>
+            </div>
+            <div class="setting-row" data-setting="chatEnabled">
+              <div class="row-text">
+                <span class="label">开启奶龙闲聊</span>
+                <span class="hint">闲着时会不会主动说话</span>
+              </div>
+              <input type="checkbox" id="chat-enabled" class="switch" checked />
+            </div>
+            <div class="setting-row" data-setting="dialogWidthPct">
+              <div class="row-text">
+                <span class="label">对话框最大宽度</span>
+                <span class="hint">说话气泡最宽能到多宽</span>
+              </div>
+              <div class="row-control">
+                <div class="slider-control">
+                  <input type="range" id="dialog-width-pct" min="60" max="140" step="5" value="100" />
+                  <div class="number-box">
+                    <input type="number" id="dialog-width-pct-number" min="60" max="140" step="5" value="100" inputmode="decimal" />
+                    <span class="unit">%</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="setting-row" data-setting="play-intro">
+              <div class="row-text">
+                <span class="label">立即播放自我介绍</span>
+                <span class="hint">马上播一遍自我介绍</span>
+              </div>
+              <button type="button" id="play-intro" class="action-btn">立即播放</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- 4. 唤醒与跟随 -->
+        <section class="settings-group" data-group="wake">
+          <button class="group-header" type="button" aria-expanded="true" aria-controls="group-wake">
+            <span class="group-title">唤醒与跟随</span>
+            <span class="chevron" aria-hidden="true">⌄</span>
+          </button>
+          <div class="group-body" id="group-wake">
+            <div class="setting-row" data-setting="wakeMode">
+              <div class="row-text">
+                <span class="label">唤醒方式</span>
+                <span class="hint">用什么方式叫醒它</span>
+              </div>
+              <div class="segmented" id="wake-mode" role="group" aria-label="唤醒方式">
+                <button type="button" data-value="click">仅点击</button>
+                <button type="button" data-value="proximity">仅靠近</button>
+                <button type="button" data-value="both">两者</button>
+              </div>
+            </div>
+            <div class="setting-row" data-setting="sleepTimeMin">
+              <div class="row-text">
+                <span class="label">睡觉时间</span>
+                <span class="hint">一觉睡多久自己醒，也可永远叫不醒</span>
+              </div>
+              <div class="segmented wrap" id="sleep-time-tiers" role="group" aria-label="睡觉时间">
+                <button type="button" data-value="1">约 1 分钟</button>
+                <button type="button" data-value="3">约 3 分钟</button>
+                <button type="button" data-value="5">约 5 分钟</button>
+                <button type="button" data-value="10">约 10 分钟</button>
+                <button type="button" data-value="0">永远无法醒来</button>
+              </div>
+            </div>
+            <div class="setting-row" data-setting="wakeDistance" id="wake-distance-row">
+              <div class="row-text">
+                <span class="label">靠近唤醒距离</span>
+                <span class="hint" id="wake-distance-hint">鼠标离多近会叫醒它</span>
+              </div>
+              <div class="row-control">
+                <div class="slider-control">
+                  <input type="range" id="wake-distance" min="30" max="60" step="1" value="40" />
+                  <div class="number-box">
+                    <input type="number" id="wake-distance-number" min="30" max="60" step="1" value="40" inputmode="numeric" />
+                    <span class="unit">px</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="setting-row" data-setting="followOnWake">
+              <div class="row-text">
+                <span class="label">醒来后跟随鼠标</span>
+                <span class="hint">醒来后会不会追着鼠标跑</span>
+              </div>
+              <input type="checkbox" id="follow-on-wake" class="switch" checked />
+            </div>
+            <div class="setting-row" data-setting="followSpeed" id="follow-speed-row">
+              <div class="row-text">
+                <span class="label">跟随速度</span>
+                <span class="hint" id="follow-speed-hint">追鼠标时跑得有多快</span>
+              </div>
+              <div class="row-control">
+                <div class="slider-control">
+                  <input type="range" id="follow-speed" min="0.5" max="2" step="0.1" value="1" />
+                  <div class="number-box">
+                    <input type="number" id="follow-speed-number" min="0.5" max="2" step="0.1" value="1" inputmode="decimal" />
+                    <span class="unit">×</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="setting-row" data-setting="followSeconds">
+              <div class="row-text">
+                <span class="label">跟随持续时间上限</span>
+                <span class="hint">追多久追不上就放弃</span>
+              </div>
+              <div class="row-control">
+                <div class="slider-control">
+                  <input type="range" id="follow-seconds" min="2" max="5" step="1" value="3" />
+                  <div class="number-box">
+                    <input type="number" id="follow-seconds-number" min="2" max="5" step="1" value="3" inputmode="numeric" />
+                    <span class="unit">秒</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 5. 鼠标互动 -->
+        <section class="settings-group" data-group="mouse">
+          <button class="group-header" type="button" aria-expanded="true" aria-controls="group-mouse">
+            <span class="group-title">鼠标互动</span>
+            <span class="chevron" aria-hidden="true">⌄</span>
+          </button>
+          <div class="group-body" id="group-mouse">
+            <div class="setting-row" data-setting="punishGrab">
+              <div class="row-text">
+                <span class="label">惩罚形态抢鼠标</span>
+                <span class="hint">被吵醒追上你，会快速拖几下鼠标，不能挣脱</span>
+              </div>
+              <input type="checkbox" id="punish-grab" class="switch" checked />
+            </div>
+            <div class="setting-row" data-setting="punishGrabSec">
+              <div class="row-text">
+                <span class="label">惩罚拖鼠标时长</span>
+                <span class="hint">追上后快速拖鼠标多久</span>
+              </div>
+              <div class="segmented" id="punish-grab-sec-tiers" role="group" aria-label="惩罚拖鼠标时长">
+                <button type="button" data-value="5">5 秒</button>
+                <button type="button" data-value="10">10 秒</button>
+                <button type="button" data-value="15">15 秒</button>
+              </div>
+            </div>
+            <div class="setting-row" data-setting="idleGrab">
+              <div class="row-text">
+                <span class="label">空闲形态抢鼠标</span>
+                <span class="hint">闲着偷偷拽鼠标，轻推就挣脱；右键“偷鼠标”也是它</span>
+              </div>
+              <input type="checkbox" id="idle-grab" class="switch" checked />
+            </div>
+            <div class="setting-row" data-setting="idleGrabSec">
+              <div class="row-text">
+                <span class="label">空闲拖鼠标时长</span>
+                <span class="hint">每次偷鼠标最多持续多久</span>
+              </div>
+              <div class="segmented" id="idle-grab-sec-tiers" role="group" aria-label="空闲拖鼠标时长">
+                <button type="button" data-value="5">5 秒</button>
+                <button type="button" data-value="10">10 秒</button>
+                <button type="button" data-value="15">15 秒</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 6. 行为开关 -->
+        <section class="settings-group" data-group="behavior">
+          <button class="group-header" type="button" aria-expanded="true" aria-controls="group-behavior">
+            <span class="group-title">行为开关</span>
+            <span class="chevron" aria-hidden="true">⌄</span>
+          </button>
+          <div class="group-body" id="group-behavior">
+            <div class="setting-row" data-setting="laughOnClick">
+              <div class="row-text">
+                <span class="label">站立点击触发大笑</span>
+                <span class="hint">一直点它会不会点笑</span>
+              </div>
+              <input type="checkbox" id="laugh-on-click" class="switch" />
+            </div>
+            <div class="setting-row" data-setting="returnAfterCatch" id="return-after-catch-row">
+              <div class="row-text">
+                <span class="label">追上后走回睡觉处</span>
+                <span class="hint" id="return-after-catch-hint">追上后要不要走回睡觉的地方</span>
+              </div>
+              <input type="checkbox" id="return-after-catch" class="switch" />
+            </div>
+            <div class="setting-row" data-setting="quietMode">
+              <div class="row-text">
+                <span class="label">安静模式</span>
+                <span class="hint">让它乖乖站着，不闹腾</span>
+              </div>
+              <input type="checkbox" id="quiet-mode" class="switch" />
+            </div>
+            <div class="setting-row" data-setting="autostart">
+              <div class="row-text">
+                <span class="label">开机自动启动</span>
+                <span class="hint">开机后自动出现在桌面上</span>
+                <span class="status" id="autostart-status">正在读取状态…</span>
+              </div>
+              <input type="checkbox" id="autostart" class="switch" />
+            </div>
+          </div>
+        </section>
+
+        <!-- 7. 关于 -->
+        <section class="settings-group" data-group="about">
+          <button class="group-header" type="button" aria-expanded="true" aria-controls="group-about">
+            <span class="group-title">关于</span>
+            <span class="chevron" aria-hidden="true">⌄</span>
+          </button>
+          <div class="group-body" id="group-about">
+            <dl class="about-list">
+              <div class="about-row">
+                <dt>版本号</dt>
+                <dd id="version">—</dd>
+              </div>
+              <div class="about-row">
+                <dt>作者</dt>
+                <dd>dy 莫躁</dd>
+              </div>
+            </dl>
+            <details class="changelog">
+              <summary>更新日志（v1.2.3）</summary>
+              <ul>
+                <li>修复首次启动未播放自我介绍的问题</li>
+                <li>连击随机文本改为连击数 ≥1 即可触发</li>
+                <li>关于页新增版权与安全声明（折叠）。</li>
+                <li>新增空闲行为概率自定义</li>
+                <li>新增睡觉时间档位</li>
+                <li>新增连击随机文本</li>
+                <li>新增头顶小烟花特效</li>
+                <li>优化设置布局</li>
+                <li>新增真假奶龙游戏。</li>
+              </ul>
+            </details>
+            <details class="changelog legal-notice">
+              <summary>版权与安全声明</summary>
+              <div class="legal-body">
+                <p class="legal-label">版权声明</p>
+                <p>© 2026 dy 莫躁。本应用为个人学习与二创作品，奶龙形象版权归原作者所有，禁止商用、禁止以盈利为目的二次分发。仅供个人桌面娱乐使用。</p>
+                <p class="legal-label">安全声明</p>
+                <p>2026 年版安全声明：本应用不收集任何用户数据，不联网（仅点击第 7 条对话时打开抖音固定链接）。鼠标控制与开机自启可在设置中关闭。使用本应用产生的风险由用户自行承担。</p>
+              </div>
+            </details>
+          </div>
+        </section>
+      </main>
+
+      <footer class="app-footer">
+        <div class="footer-actions">
+          <button type="button" id="restore-defaults" class="restore-btn" title="把所有设置和自定义文字恢复默认，不可撤销">恢复默认设置</button>
+          <button type="button" id="open-text-editor" class="advanced-link">高级选项</button>
+        </div>
+        <button type="button" id="close-settings" class="exit-btn">退出设置</button>
+      </footer>
+    </div>
+
+    <div id="modal-mask" class="modal-mask" hidden>
+      <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <h2 id="modal-title">恢复默认设置？</h2>
+        <p id="modal-text"></p>
+        <div class="modal-actions">
+          <button type="button" id="modal-cancel" class="action-btn">取消</button>
+          <button type="button" id="modal-confirm" class="danger-btn">确认恢复</button>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
+

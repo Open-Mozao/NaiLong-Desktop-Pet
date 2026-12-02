@@ -1,0 +1,115 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "奶龙桌宠",
+  "version": "1.2.3",
+  "identifier": "com.nailong.pet",
+  "build": {
+    "beforeDevCommand": "npm run dev",
+    "devUrl": "http://localhost:1420",
+    "beforeBuildCommand": "npm run build",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "withGlobalTauri": true,
+    "windows": [
+      {
+        "label": "main",
+        "title": "奶龙桌宠",
+        "url": "index.html",
+        "width": 256,
+        "height": 256,
+        "center": true,
+        "transparent": true,
+        "backgroundColor": "#00000000",
+        "decorations": false,
+        "alwaysOnTop": true,
+        "skipTaskbar": true,
+        "resizable": false,
+        "maximizable": false,
+        "minimizable": false,
+        "shadow": false,
+        "dragDropEnabled": false
+      },
+      {
+        "label": "settings",
+        "title": "奶龙桌宠 · 设置",
+        "url": "settings.html",
+        "width": 560,
+        "height": 720,
+        "center": true,
+        "visible": false,
+        "transparent": false,
+        "decorations": true,
+        "alwaysOnTop": false,
+        "skipTaskbar": false,
+        "resizable": false,
+        "maximizable": false,
+        "shadow": true,
+        "dragDropEnabled": false
+      },
+      {
+        "label": "texts",
+        "title": "奶龙桌宠 · 文本自定义",
+        "url": "texts.html",
+        "width": 680,
+        "height": 720,
+        "center": true,
+        "visible": false,
+        "transparent": false,
+        "decorations": true,
+        "alwaysOnTop": false,
+        "skipTaskbar": false,
+        "resizable": false,
+        "maximizable": false,
+        "shadow": true,
+        "dragDropEnabled": false
+      },
+      {
+        "label": "advanced",
+        "title": "奶龙桌宠 · 高级选项",
+        "url": "advanced.html",
+        "width": 560,
+        "height": 620,
+        "center": true,
+        "visible": false,
+        "transparent": false,
+        "decorations": true,
+        "alwaysOnTop": false,
+        "skipTaskbar": false,
+        "resizable": false,
+        "maximizable": false,
+        "shadow": true,
+        "dragDropEnabled": false
+      }
+    ],
+    "security": {
+      "csp": null
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["nsis"],
+    "publisher": "dy 莫躁",
+    "copyright": "作者：dy 莫躁",
+    "shortDescription": "奶龙桌宠",
+    "longDescription": "奶龙桌宠：透明桌面宠物，支持多奶龙 Beta。",
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.icns",
+      "icons/icon.ico"
+    ],
+    "windows": {
+      "webviewInstallMode": {
+        "type": "downloadBootstrapper",
+        "silent": true
+      },
+      "nsis": {
+        "installerIcon": "icons/icon.ico",
+        "installerHooks": "nsis-hooks.nsh"
+      }
+    }
+  }
+}
+

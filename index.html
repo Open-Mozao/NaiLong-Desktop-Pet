@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="/src/styles.css" />
+    <title>奶龙桌宠</title>
+    <script>
+      // 无边框窗口看不到 console，把致命错误写进标题便于排查
+      window.addEventListener("error", (e) => {
+        document.title = "E:" + String(e.message || e.error).slice(0, 110);
+      });
+      window.addEventListener("unhandledrejection", (e) => {
+        document.title = "R:" + String(e.reason).slice(0, 110);
+      });
+      window.__ready = false;
+    </script>
+    <script type="module" src="/src/main.ts"></script>
+  </head>
+
+  <body>
+    <div id="pet">
+      <img id="frame" alt="奶龙" draggable="false" />
+      <video id="laugh-video" playsinline></video>
+      <div id="zzz" aria-hidden="true">
+        <span>z</span><span>z</span><span>z</span>
+      </div>
+      <div id="de-layer" aria-hidden="true"></div>
+      <div id="fx-layer" aria-hidden="true"></div>
+      <div id="combo-layer" aria-hidden="true"></div>
+      <div id="dialog-layer" aria-hidden="true"></div>
+      <div id="debug-layer" aria-hidden="true"></div>
+    </div>
+  </body>
+</html>

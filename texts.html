@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="/src/settings.css" />
+    <link rel="stylesheet" href="/src/text-editor.css" />
+    <title>奶龙桌宠 · 文本自定义</title>
+    <script type="module" src="/src/text-editor.ts"></script>
+  </head>
+
+  <body>
+    <div class="app-shell">
+      <header class="app-header">
+        <div class="brand">
+          <img class="logo" src="./pets/nailong/frames/idle-00.png" alt="奶龙" draggable="false" />
+          <div class="brand-text">
+            <h1>文本自定义</h1>
+            <p class="sub">10 组可增删文本，每组最少 1 条、最多 20 条；空文本不能保存</p>
+          </div>
+        </div>
+        <span id="dirty-state" class="live-note">未修改</span>
+      </header>
+
+      <main class="settings-scroll text-scroll" id="text-scroll">
+        <p class="text-intro">
+          每条最多 60 个字符，换行会自动按窗口宽度处理；输入中的换行符保存时会替换为空格。
+          每组底部可“添加一条”，每条右侧可“删除”；删除需二次确认，最少保留 1 条可编辑文本。
+          修改只改变显示内容，不改变触发条件、时长、权重与保护期规则。
+        </p>
+        <div id="text-error" class="text-error" hidden></div>
+        <div id="groups"></div>
+      </main>
+
+      <footer class="app-footer text-footer">
+        <button type="button" id="reset-all" class="restore-btn">恢复全部文本默认</button>
+        <div class="text-footer-right">
+          <button type="button" id="save-texts" class="exit-btn">保存</button>
+          <button type="button" id="close-texts" class="action-btn">关闭</button>
+        </div>
+      </footer>
+    </div>
+
+    <div id="text-modal" class="modal-mask" hidden>
+      <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="text-modal-title">
+        <h2 id="text-modal-title">确认</h2>
+        <p id="text-modal-body"></p>
+        <div class="modal-actions">
+          <button type="button" id="text-modal-cancel" class="action-btn">取消</button>
+          <button type="button" id="text-modal-ok" class="danger-btn">确认</button>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

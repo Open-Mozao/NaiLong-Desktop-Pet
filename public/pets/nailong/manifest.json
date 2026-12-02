@@ -1,0 +1,113 @@
+{
+  "id": "nailong",
+  "displayName": "奶龙",
+  "author": "dy 莫躁",
+  "frameSize": {
+    "width": 512,
+    "height": 512
+  },
+  "anchor": {
+    "x": 256,
+    "y": 500
+  },
+  "animations": {
+    "idle": {
+      "frames": [
+        "idle-00.png",
+        "idle-01.png",
+        "idle-02.png",
+        "idle-03.png",
+        "idle-04.png",
+        "idle-05.png"
+      ],
+      "fps": 6,
+      "loop": true,
+      "headAnchor": { "x": 259, "y": 200 }
+    },
+    "drag": {
+      "frames": [
+        "drag-00.png",
+        "drag-01.png",
+        "drag-02.png",
+        "drag-03.png"
+      ],
+      "fps": 4,
+      "loop": true
+    },
+    "click": {
+      "frames": [
+        "click-00.png",
+        "click-01.png",
+        "click-02.png",
+        "click-03.png"
+      ],
+      "fps": 12,
+      "loop": false
+    },
+    "sleep": {
+      "frames": [
+        "sleep-00.png",
+        "sleep-01.png",
+        "sleep-02.png",
+        "sleep-03.png",
+        "sleep-04.png",
+        "sleep-05.png"
+      ],
+      "fps": 2.5,
+      "loop": true,
+      "scale": 0.87,
+      "scaleNote": "S5.11 实测：idle 角色高 400px、sleep 躺姿头到脚长 460px（512 画布），400/460≈0.870；按状态级缩放，不改窗口尺寸。",
+      "headAnchor": { "x": 115, "y": 345 },
+      "dialogAnchor": { "x": 256, "y": 30 },
+      "dialogAnchorNote": "S5.12R：睡觉对话放在奶龙的头顶上方（512 基准顶部中央），不覆盖身体、脸与右侧 zzz；渲染时乘 sleep 状态系数与全局缩放。若与 zzz 重叠，渲染层会继续向上避让，顶部不越出窗口。"
+    },
+    "walk": {
+      "frames": [
+        "walk-00.png",
+        "walk-01.png",
+        "walk-02.png",
+        "walk-03.png",
+        "walk-04.png",
+        "walk-05.png",
+        "walk-06.png",
+        "walk-07.png"
+      ],
+      "fps": 16,
+      "loop": true
+    },
+    "disappointed": {
+      "frames": [
+        "disappointed-00.png",
+        "disappointed-01.png",
+        "disappointed-02.png",
+        "disappointed-03.png"
+      ],
+      "fps": 2,
+      "loop": true,
+      "headAnchor": { "x": 250, "y": 245 }
+    },
+    "think": {
+      "frames": [
+        "think-00.png",
+        "think-01.png",
+        "think-02.png",
+        "think-03.png"
+      ],
+      "fps": 4,
+      "loop": true,
+      "headAnchor": { "x": 262, "y": 240 }
+    },
+    "laugh": {
+      "type": "video",
+      "src": "./pets/nailong/video/laugh.webm",
+      "audioSrc": "./pets/nailong/video/laugh.mp3",
+      "videoStartSec": 1.76,
+      "loop": false,
+      "returnTo": "idle",
+      "videoScale": 0.82,
+      "videoScaleNote": "S5.9 实测：idle 角色高 394.5px(512 画布)，大笑最容易对上站立姿态的一帧(0.5s) 高 488.5px(512 坐标系)，394.5/488.5≈0.808；5 帧中位数 0.820，取 0.82。范围 0.797–0.862 反映大笑动作幅度。",
+      "videoAnchor": "bottom",
+      "audioNote": "S5.9：原片音轨前 1.76s 为静音（实测 RMS≈0），已裁掉该段生成独立 MP3；视频不重新编码（保 VP9 alpha），播放时从 videoStartSec 起跳对齐口型。"
+    }
+  }
+}

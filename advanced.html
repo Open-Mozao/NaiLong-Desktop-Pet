@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="/src/settings.css" />
+    <title>奶龙桌宠 · 高级选项</title>
+    <script type="module" src="/src/advanced.ts"></script>
+  </head>
+
+  <body>
+    <div class="app-shell">
+      <header class="app-header">
+        <div class="brand">
+          <img class="logo" src="./pets/nailong/frames/idle-00.png" alt="奶龙" draggable="false" />
+          <div class="brand-text">
+            <h1>奶龙桌宠 · 高级选项</h1>
+            <p class="sub">多奶龙（Beta）与文本自定义</p>
+          </div>
+        </div>
+        <span class="live-note">修改后立即生效</span>
+      </header>
+
+      <main class="settings-scroll" id="advanced-scroll">
+        <section class="settings-group" data-group="multi-pet">
+          <button class="group-header" type="button" aria-expanded="true" aria-controls="group-multi-pet">
+            <span class="group-title">多奶龙（<span class="beta-mark">Beta</span>）</span>
+            <span class="chevron" aria-hidden="true">⌄</span>
+          </button>
+          <div class="group-body" id="group-multi-pet">
+            <p class="multi-beta-note">同时养多只，新功能可能还有小问题</p>
+
+            <div class="setting-row" data-setting="multiPetEnabled">
+              <div class="row-text">
+                <span class="label">启用多奶龙</span>
+                <span class="hint">一次养多只，电脑会更忙</span>
+              </div>
+              <input type="checkbox" id="multi-pet-enabled" class="switch" />
+            </div>
+
+            <div class="setting-row" id="multi-pet-count-row" data-setting="petCount">
+              <div class="row-text">
+                <span class="label">奶龙数量</span>
+                <span class="hint">最多 10 只，改完马上生效</span>
+              </div>
+              <div class="row-control">
+                <div class="number-box">
+                  <input
+                    type="number"
+                    id="multi-pet-count"
+                    min="1"
+                    max="10"
+                    step="1"
+                    value="10"
+                    inputmode="numeric"
+                  />
+                  <span class="unit">只</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="setting-row" id="multi-sync-row" data-setting="multiSyncActions">
+              <div class="row-text">
+                <span class="label">同步按钮</span>
+                <span class="hint">右键让做事时，全部一起还是只让被右键那只</span>
+              </div>
+              <input type="checkbox" id="multi-sync-actions" class="switch" />
+            </div>
+
+            <div class="setting-row" id="multi-grab-row" data-setting="multiGrab">
+              <div class="row-text">
+                <span class="label">偷偷拖拽鼠标</span>
+                <span class="hint">普通奶龙要不要一起偷鼠标</span>
+              </div>
+              <input type="checkbox" id="multi-grab" class="switch" checked />
+            </div>
+
+            <p id="multi-pet-perf" class="multi-perf-hint" hidden>
+              养得越多越费电脑，旧电脑可能会卡
+            </p>
+          </div>
+        </section>
+
+        <section class="settings-group" data-group="text-custom">
+          <button class="group-header" type="button" aria-expanded="true" aria-controls="group-text-custom">
+            <span class="group-title">文本自定义</span>
+            <span class="chevron" aria-hidden="true">⌄</span>
+          </button>
+          <div class="group-body" id="group-text-custom">
+            <div class="setting-row" data-setting="text-editor-entry">
+              <div class="row-text">
+                <span class="label">文本自定义</span>
+                <span class="hint">可增删奶龙会说的话</span>
+              </div>
+              <button type="button" id="open-text-editor" class="action-btn">打开文本自定义</button>
+            </div>
+          </div>
+        </section>
+        <section class="settings-group danger-group" data-group="danger">
+          <button class="group-header" type="button" aria-expanded="true" aria-controls="group-danger">
+            <span class="group-title">危险操作</span>
+            <span class="chevron" aria-hidden="true">⌄</span>
+          </button>
+          <div class="group-body" id="group-danger">
+            <div class="setting-row danger-row" data-setting="uninstall">
+              <div class="row-text">
+                <span class="label">一键卸载奶龙</span>
+                <span class="hint">卸载并清理数据，不可撤销</span>
+              </div>
+              <button type="button" id="uninstall-pet" class="danger-btn">一键卸载奶龙</button>
+            </div>
+            <p id="uninstall-status" class="danger-status" hidden></p>
+          </div>
+        </section>
+      </main>
+
+      <footer class="app-footer">
+        <button type="button" id="close-advanced" class="exit-btn">关闭</button>
+      </footer>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,397 @@
+:root {
+  font-family: "Microsoft YaHei", "PingFang SC", system-ui, sans-serif;
+  font-synthesis: none;
+  -webkit-font-smoothing: antialiased;
+  /* S5.10：全局尺寸单位 = 桌宠大小 / 100。所有会跟着缩放的视觉元素统一乘它 */
+  --u: 1;
+  /* S5.12R：只作用于对话框；与 --u 分开，避免和桌宠大小/睡觉系数重复相乘 */
+  --dialog-text-scale: 1;
+  --dialog-width-scale: 1;
+}
+
+/* 透明壳：body 不能有任何铺满的背景色，否则窗口会出现白底/黑底 */
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  background: transparent;
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: default;
+}
+
+#pet {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  /* 1/255 的近乎透明底色：让 DWM 认为这层有像素，透明窗口才会接收鼠标事件 */
+  background: rgba(0, 0, 0, 0.004);
+}
+
+/* 帧图按窗口等比铺满，512 画布对应窗口逻辑像素；S4 起需要接收鼠标事件 */
+#frame {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  pointer-events: auto;
+  -webkit-user-drag: none;
+  image-rendering: auto;
+}
+
+/* S5.5：透明视频（大笑）。默认隐藏，播放时顶替帧图位置 */
+#laugh-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: bottom center;
+  /* S5.9：缩放以脚底为基准，避免放大/缩小时角色"飘"起来 */
+  transform-origin: bottom center;
+  display: none;
+  background: transparent;
+  pointer-events: none;
+}
+
+/* S5.6：睡觉 zzz 叠加层。位置由 JS 按 headAnchor 换算，不拦鼠标 */
+#zzz {
+  position: absolute;
+  left: 36%;
+  top: 50%;
+  display: none;
+  pointer-events: none;
+  z-index: 5;
+  /* S5.11：字号、上浮距离随 sleep 状态系数一起缩，锚点由 JS 按缩放后头部换算 */
+  transform: scale(var(--sleep-k, 1));
+  transform-origin: left top;
+}
+
+#zzz.on {
+  display: block;
+}
+
+#zzz span {
+  position: absolute;
+  left: 0;
+  top: 0;
+  font-family: "Segoe UI", "Microsoft YaHei", sans-serif;
+  font-weight: 700;
+  font-size: calc(18px * var(--u));
+  line-height: 1;
+  color: #fff;
+  opacity: 0;
+  text-shadow:
+    -1.5px -1.5px 0 rgba(0, 0, 0, 0.8),
+    1.5px -1.5px 0 rgba(0, 0, 0, 0.8),
+    -1.5px 1.5px 0 rgba(0, 0, 0, 0.8),
+    1.5px 1.5px 0 rgba(0, 0, 0, 0.8),
+    0 2px 8px rgba(0, 0, 0, 0.6);
+  animation: zfloat 2.7s ease-out infinite;
+}
+
+#zzz span:nth-child(1) {
+  animation-delay: 0s;
+}
+
+#zzz span:nth-child(2) {
+  animation-delay: 0.9s;
+  font-size: calc(15px * var(--u));
+}
+
+#zzz span:nth-child(3) {
+  animation-delay: 1.8s;
+  font-size: calc(12px * var(--u));
+}
+
+@keyframes zfloat {
+  0% {
+    transform: translate(0, 0) scale(0.6);
+    opacity: 0;
+  }
+  18% {
+    opacity: 1;
+  }
+  75% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translate(calc(20px * var(--u)), calc(-46px * var(--u))) scale(1.3);
+    opacity: 0;
+  }
+}
+
+/* S5.7：站立点击的「奶德+N」浮字层，不拦鼠标。S5.8 字号缩小、动画缩短到 0.9s */
+#de-layer {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 6;
+}
+
+.de-float {
+  position: absolute;
+  white-space: nowrap;
+  font-family: "Microsoft YaHei", "Segoe UI", sans-serif;
+  font-weight: 800;
+  line-height: 1;
+  color: #ffffff;
+  opacity: 0;
+  text-shadow:
+    -2px -2px 0 rgba(0, 0, 0, 0.82),
+    2px -2px 0 rgba(0, 0, 0, 0.82),
+    -2px 2px 0 rgba(0, 0, 0, 0.82),
+    2px 2px 0 rgba(0, 0, 0, 0.82),
+    0 3px 10px rgba(0, 0, 0, 0.55);
+  animation: defloat 0.9s cubic-bezier(0.2, 0.72, 0.32, 1) forwards;
+  will-change: transform, opacity;
+}
+
+@keyframes defloat {
+  0% {
+    transform: translate(0, 0) scale(0.78);
+    opacity: 0;
+  }
+  16% {
+    transform: translate(calc(1px * var(--u)), calc(-5px * var(--u))) scale(1);
+    opacity: 1;
+  }
+  70% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translate(calc(4px * var(--u)), calc(-34px * var(--u))) scale(1.03);
+    opacity: 0;
+  }
+}
+
+/* S5.19：连击烟花覆盖层。独立于帧图/对话框，DOM 粒子，不引入重型库。 */
+#fx-layer {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 6;
+}
+
+.firework-particle {
+  position: absolute;
+  width: var(--fw-size, 4px);
+  height: var(--fw-size, 4px);
+  border-radius: 50%;
+  background: #ffd166;
+  box-shadow:
+    0 0 calc(5px * var(--u)) rgba(255, 209, 102, 0.9),
+    0 0 calc(10px * var(--u)) rgba(255, 159, 67, 0.55);
+  opacity: 0;
+  animation: firework-fly 560ms cubic-bezier(0.16, 0.76, 0.34, 1) var(--fw-delay, 0ms) forwards;
+  will-change: transform, opacity;
+}
+
+.firework-particle:nth-child(3n) {
+  background: #fff3c4;
+}
+
+.firework-particle:nth-child(4n) {
+  background: #ff9f43;
+}
+
+@keyframes firework-fly {
+  0% {
+    transform: translate(0, 0) scale(0.55);
+    opacity: 0;
+  }
+  12% {
+    opacity: 1;
+  }
+  65% {
+    opacity: 0.95;
+  }
+  100% {
+    transform: translate(var(--fx, 0px), var(--fy, -24px)) scale(0.2);
+    opacity: 0;
+  }
+}
+
+/* S5.19：连击文本独立覆盖层，不拦截点击，避免吞掉连击。 */
+#combo-layer {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 8;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 7% 6% 0;
+  box-sizing: border-box;
+}
+
+.combo-bubble {
+  max-width: 86%;
+  padding: calc(5px * var(--u)) calc(9px * var(--u));
+  border: 1px solid rgba(255, 159, 67, 0.7);
+  border-radius: calc(10px * var(--u));
+  background: rgba(255, 251, 242, 0.96);
+  color: #7a3f0d;
+  font-family: "Microsoft YaHei", "Segoe UI", sans-serif;
+  font-size: calc(12.5px * var(--u));
+  font-weight: 700;
+  line-height: 1.3;
+  text-align: center;
+  overflow-wrap: anywhere;
+  box-shadow:
+    0 calc(2px * var(--u)) calc(9px * var(--u)) rgba(0, 0, 0, 0.2),
+    0 0 calc(8px * var(--u)) rgba(255, 159, 67, 0.35);
+  opacity: 0;
+  transform: translateY(calc(4px * var(--u)));
+  transition: opacity 150ms ease, transform 150ms ease;
+}
+
+.combo-bubble.on {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.combo-bubble.bob {
+  animation: combo-bob 240ms cubic-bezier(0.2, 0.75, 0.28, 1);
+}
+
+@keyframes combo-bob {
+  0% {
+    transform: translateY(0);
+  }
+  30% {
+    transform: translateY(calc(-5px * var(--u)));
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+
+/* S5.8：对话框叠加层。顶部居中，不拦鼠标，两行封顶 */
+#dialog-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 7;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 3% 5% 0;
+  box-sizing: border-box;
+}
+
+.bubble {
+  /* S5.12R：宽度只受“对话框最大宽度”控制；长文本换行，短文本仍按内容自适应 */
+  max-width: min(calc(100vw - 8px), calc(90vw * var(--dialog-width-scale, 1)));
+  background: rgba(255, 255, 255, 0.95);
+  color: #2b2b2b;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  border-radius: calc(10px * var(--u));
+  padding: calc(6px * var(--u)) calc(10px * var(--u));
+  font-family: "Microsoft YaHei", "Segoe UI", sans-serif;
+  font-size: calc(14px * var(--u) * var(--dialog-text-scale, 1));
+  font-weight: 600;
+  line-height: 1.32;
+  text-align: center;
+  box-shadow: 0 calc(2px * var(--u)) calc(10px * var(--u)) rgba(0, 0, 0, 0.26);
+  opacity: 0;
+  transform: translateY(calc(4px * var(--u) + var(--bubble-lift, 0px)));
+  transition: opacity 200ms ease, transform 200ms ease;
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  word-break: break-word;
+  text-shadow: 0 0 0 transparent;
+}
+
+.bubble.on {
+  opacity: 1;
+  transform: translateY(var(--bubble-lift, 0px));
+}
+
+/* S5.12：睡觉对话专用锚点，位置由 JS 按 manifest dialogAnchor 换算；不参与普通居中 */
+.bubble.sleep-anchor {
+  position: absolute;
+  transform: none;
+  max-width: calc(100% - 8px);
+}
+
+.bubble.sleep-anchor.on {
+  transform: none;
+}
+
+/* S5.16b：wake-pause 2 秒，唤醒框 0.25s 淡入 + 1.5s 保持 + 0.25s 淡出 */
+.bubble.wake {
+  transition-duration: 250ms;
+}
+
+/* S5.16b：失望动作 2 秒，文本框同步 0.25s 淡入/淡出，与动作同生共死 */
+.bubble.disappointed {
+  transition-duration: 250ms;
+}
+
+/* S5.12：自我介绍每条 4 秒淡入淡出，下一条接上，中间不留空白 */
+.bubble.intro-line {
+  animation: introLineFade 4s ease-in-out both;
+}
+
+@keyframes introLineFade {
+  0% {
+    opacity: 0;
+  }
+  8% {
+    opacity: 1;
+  }
+  90% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/* S5.9：调试叠加层。默认关闭，__pet.debug(true) 打开。绝不拦鼠标 */
+#debug-layer {
+  position: absolute;
+  left: 0;
+  top: 0;
+  right: 0;
+  max-height: 100%;
+  overflow: hidden;
+  display: none;
+  pointer-events: none;
+  z-index: 9;
+  padding: 3px 4px;
+  box-sizing: border-box;
+  font-family: Consolas, "Cascadia Mono", monospace;
+  font-size: 9px;
+  line-height: 1.28;
+  color: #b6ffcf;
+  background: rgba(0, 0, 0, 0.62);
+  white-space: pre-wrap;
+  word-break: break-all;
+}
+
+#debug-layer.on {
+  display: block;
+}
+
+#debug-layer b {
+  color: #ffd166;
+  font-weight: 700;
+}
+
+#debug-layer i {
+  color: #8ecdf7;
+  font-style: normal;
+}
+
+
